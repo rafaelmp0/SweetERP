@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data noupdate="1">
+
+
+        <record id="categoria_tartas" model="sweeterp.categoria">
+            <field name="nombre">Tartas</field>
+            <field name="descripcion">Tartas artesanales de chocolate</field>
+        </record>
+
+        <record id="categoria_cupcakes" model="sweeterp.categoria">
+            <field name="nombre">Cupcakes</field>
+            <field name="descripcion">Cupcakes artesanales</field>
+        </record>
+
+        <record id="categoria_galletas" model="sweeterp.categoria">
+            <field name="nombre">Galletas</field>
+            <field name="descripcion">Galletas caseras</field>
+        </record>
+
+        <record id="categoria_chocolates" model="sweeterp.categoria">
+            <field name="nombre">Chocolates</field>
+            <field name="descripcion">Bombones y chocolates artesanales</field>
+        </record>
+
+
+        <record id="ingrediente_harina" model="sweeterp.ingrediente">
+            <field name="nombre">Harina</field>
+            <field name="coste_kg">1.50</field>
+            <field name="alergenico" eval="True"/>
+        </record>
+
+        <record id="ingrediente_azucar" model="sweeterp.ingrediente">
+            <field name="nombre">Azúcar</field>
+            <field name="coste_kg">1.20</field>
+        </record>
+
+        <record id="ingrediente_chocolate" model="sweeterp.ingrediente">
+            <field name="nombre">Chocolate</field>
+            <field name="coste_kg">12.00</field>
+        </record>
+
+        <record id="ingrediente_mantequilla" model="sweeterp.ingrediente">
+            <field name="nombre">Mantequilla</field>
+            <field name="coste_kg">7.50</field>
+            <field name="alergenico" eval="True"/>
+        </record>
+
+        <record id="ingrediente_leche" model="sweeterp.ingrediente">
+            <field name="nombre">Leche</field>
+            <field name="coste_kg">1.10</field>
+            <field name="alergenico" eval="True"/>
+        </record>
+
+
+        <record id="producto_tarta" model="sweeterp.producto">
+            <field name="nombre">Tarta de Chocolate</field>
+            <field name="precio">25.00</field>
+            <field name="stock">15</field>
+            <field name="categoria_id" ref="categoria_tartas"/>
+            <field name="ingrediente_ids"
+                   eval="[(6, 0, [ref('ingrediente_harina'), ref('ingrediente_chocolate'), ref('ingrediente_leche'), ref('ingrediente_azucar')])]"/>
+        </record>
+
+        <record id="producto_cupcake" model="sweeterp.producto">
+            <field name="nombre">Cupcake Oreo</field>
+            <field name="precio">3.50</field>
+            <field name="stock">30</field>
+            <field name="categoria_id" ref="categoria_cupcakes"/>
+            <field name="ingrediente_ids"
+                   eval="[(6, 0, [ref('ingrediente_chocolate'), ref('ingrediente_harina'), ref('ingrediente_mantequilla')])]"/>
+        </record>
+
+        <record id="producto_galleta" model="sweeterp.producto">
+            <field name="nombre">Galleta Red Velvet</field>
+            <field name="precio">2.50</field>
+            <field name="stock">40</field>
+            <field name="categoria_id" ref="categoria_galletas"/>
+            <field name="ingrediente_ids"
+                   eval="[(6, 0, [ref('ingrediente_harina'), ref('ingrediente_azucar'), ref('ingrediente_mantequilla')])]"/>
+        </record>
+
+        <record id="producto_bombones" model="sweeterp.producto">
+            <field name="nombre">Caja de bombones artesanales</field>
+            <field name="precio">15.00</field>
+            <field name="stock">25</field>
+            <field name="categoria_id" ref="categoria_chocolates"/>
+            <field name="ingrediente_ids"
+                   eval="[(6, 0, [ref('ingrediente_chocolate'), ref('ingrediente_azucar')])]"/>
+        </record>
+
+
+        <record id="pedido_demo" model="sweeterp.pedido">
+            <field name="referencia">PED-001</field>
+            <field name="producto_id" ref="producto_tarta"/>
+        </record>
+
+
+        <record id="promocion_navidad" model="sweeterp.promocion">
+            <field name="nombre">Promoción de Navidad</field>
+            <field name="producto_id" ref="producto_bombones"/>
+            <field name="descuento">20</field>
+        </record>
+
+    </data>
+</odoo>

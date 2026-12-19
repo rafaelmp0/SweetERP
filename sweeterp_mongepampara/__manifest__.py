@@ -1,0 +1,23 @@
+{
+    'name': 'SweetERP',
+    'version': '19.0.1.0.0',
+    'summary': 'Gestión de una chocolatería artesanal',
+    'description': 'Gestión de categorías, productos, ingredientes, pedidos y promociones.',
+    'author': 'Rafael Monge Pampara',
+    'category': 'Sales',
+    'depends': ['base'],
+    'data': [
+        'security/ir.model.access.csv',
+        'views/categoria_views.xml',
+        'views/producto_views.xml',
+        'views/ingrediente_views.xml',
+        'views/pedido_views.xml',
+        'views/promocion_views.xml',
+        'views/menu_views.xml',
+        'demo/datos_demo.xml',
+    ],
+    'installable': True,
+    'application': True,
+    'auto_install': False,
+    'license': 'LGPL-3',
+}

@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <record id="view_producto_list" model="ir.ui.view">
+        <field name="name">sweeterp.producto.list</field>
+        <field name="model">sweeterp.producto</field>
+        <field name="arch" type="xml">
+            <list string="Productos">
+                <field name="nombre"/>
+                <field name="categoria_id"/>
+                <field name="precio"/>
+                <field name="stock"/>
+                <field name="disponible"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_producto_form" model="ir.ui.view">
+        <field name="name">sweeterp.producto.form</field>
+        <field name="model">sweeterp.producto</field>
+        <field name="arch" type="xml">
+            <form string="Producto">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="nombre"/>
+                            <field name="categoria_id"/>
+                            <field name="precio"/>
+                        </group>
+                        <group>
+                            <field name="stock"/>
+                            <field name="disponible"/>
+                            <field name="fecha_creacion"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Ingredientes">
+                            <field name="ingrediente_ids"
+                                   widget="many2many_tags"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_producto_kanban" model="ir.ui.view">
+        <field name="name">sweeterp.producto.kanban</field>
+        <field name="model">sweeterp.producto</field>
+        <field name="arch" type="xml">
+            <kanban>
+                <templates>
+                    <t t-name="card">
+                        <div class="p-2">
+                            <strong>
+                                <field name="nombre"/>
+                            </strong>
+                            <div>
+                                Categoría: <field name="categoria_id"/>
+                            </div>
+                            <div>
+                                Precio: <field name="precio"/> €
+                            </div>
+                            <div>
+                                Stock: <field name="stock"/>
+                            </div>
+                            <div>
+                                Disponible: <field name="disponible"/>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="action_producto" model="ir.actions.act_window">
+        <field name="name">Productos</field>
+        <field name="res_model">sweeterp.producto</field>
+        <field name="view_mode">list,kanban,form</field>
+    </record>
+
+</odoo>
